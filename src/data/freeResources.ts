@@ -1,5 +1,5 @@
 /**
- * The Pillar Repair Kit: free resources offered at the end of the Invisible
+ * The Force Repair Kit: free resources offered at the end of the Invisible
  * Forces report, one card per pillar.
  */
 
@@ -13,7 +13,7 @@ export interface FreeResource {
 }
 
 export interface ResourceCard {
-  /** Pillar the card addresses (drives its colour) */
+  /** Force the card addresses (drives its colour) */
   pillar: 1 | 2 | 3;
   /** Small caps line above the resources */
   label: string;
@@ -23,7 +23,7 @@ export interface ResourceCard {
 export const PILLAR_RESOURCE_CARDS: ResourceCard[] = [
   {
     pillar: 1,
-    label: 'To address Pillar 1: Identity',
+    label: 'To address Force 1: Identity',
     resources: [
       {
         title: '4 Steps to Re-Writing Your Past',
@@ -36,7 +36,7 @@ export const PILLAR_RESOURCE_CARDS: ResourceCard[] = [
   },
   {
     pillar: 2,
-    label: 'To address Pillar 2: Timing',
+    label: 'To address Force 2: Timing',
     resources: [
       {
         title: 'Outer Planets: Your 20-Year Roadmap',
@@ -57,7 +57,7 @@ export const PILLAR_RESOURCE_CARDS: ResourceCard[] = [
   },
   {
     pillar: 3,
-    label: 'To address Pillar 3: Environment',
+    label: 'To address Force 3: Environment',
     resources: [
       {
         title: 'Real Estate Numerology Cheatsheet',

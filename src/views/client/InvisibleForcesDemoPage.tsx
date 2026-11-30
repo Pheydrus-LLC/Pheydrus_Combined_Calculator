@@ -5,24 +5,25 @@
  *
  * The sample data lives in src/data/demoClientReport.ts.
  *
- * Access at: /client/demo
+ * Access at: /client/demo (add ?goal=love for a client whose goal is love)
  */
 
 import { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { DEMO_INTAKE, DEMO_RESULTS } from '../../data/demoClientReport';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { DEMO_RESULTS, getDemoIntake } from '../../data/demoClientReport';
 
 // ── Page ──────────────────────────────────────────────────────────────────────
 
 export function InvisibleForcesDemoPage() {
   const navigate = useNavigate();
+  const { search } = useLocation();
 
   useEffect(() => {
     navigate('/client/results', {
-      state: { results: DEMO_RESULTS, intake: DEMO_INTAKE },
+      state: { results: DEMO_RESULTS, intake: getDemoIntake(search) },
       replace: true,
     });
-  }, [navigate]);
+  }, [navigate, search]);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#faf8f5] to-[#f0ebe0] flex items-center justify-center">

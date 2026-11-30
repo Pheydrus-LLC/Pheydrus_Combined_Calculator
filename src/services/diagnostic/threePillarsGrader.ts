@@ -1,5 +1,5 @@
 /**
- * Three Pillars Grading Engine
+ * Three Forces Grading Engine
  * Core IP logic — grades a person across Identity, Timing, and Environment.
  *
  * Pure function: no side effects, no async, no Swiss Ephemeris calls.
@@ -54,7 +54,7 @@ export interface GraderInput {
 }
 
 // ---------------------------------------------------------------------------
-// Pillar 1 — IDENTITY (Natal Angular)
+// Force 1 — IDENTITY (Natal Angular)
 // ---------------------------------------------------------------------------
 
 function gradePillar1(natalChart: NatalChartResult | null): GradeItem[] {
@@ -107,7 +107,7 @@ function gradePillar1(natalChart: NatalChartResult | null): GradeItem[] {
 }
 
 // ---------------------------------------------------------------------------
-// Pillar 2A — TIMING: Transit Angular
+// Force 2A — TIMING: Transit Angular
 // ---------------------------------------------------------------------------
 
 function gradePillar2Transits(transits: TransitsResult | null): GradeItem[] {
@@ -157,7 +157,7 @@ function gradePillar2Transits(transits: TransitsResult | null): GradeItem[] {
 }
 
 // ---------------------------------------------------------------------------
-// Pillar 2B — TIMING: Life Cycle
+// Force 2B — TIMING: Life Cycle
 // ---------------------------------------------------------------------------
 
 function gradePillar2LifeCycle(lifePath: LifePathResult | null): GradeItem[] {
@@ -194,7 +194,7 @@ function gradePillar2LifeCycle(lifePath: LifePathResult | null): GradeItem[] {
 }
 
 // ---------------------------------------------------------------------------
-// Pillar 3A — ENVIRONMENT: Relocation Angular
+// Force 3A — ENVIRONMENT: Relocation Angular
 // ---------------------------------------------------------------------------
 
 function gradePillar3Relocation(destinationPlanetHouses: PlanetHouseResult[] | null): GradeItem[] {
@@ -246,7 +246,7 @@ function gradePillar3Relocation(destinationPlanetHouses: PlanetHouseResult[] | n
 }
 
 // ---------------------------------------------------------------------------
-// Pillar 3B — ENVIRONMENT: Address
+// Force 3B — ENVIRONMENT: Address
 // ---------------------------------------------------------------------------
 
 function gradePillar3Address(addressNumerology: AddressNumerologyResult | null): GradeItem[] {

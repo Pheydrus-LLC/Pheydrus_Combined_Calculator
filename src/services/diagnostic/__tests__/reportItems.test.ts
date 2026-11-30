@@ -32,6 +32,13 @@ describe('getReportItems', () => {
     expect(getReportItems(pillarOf([address]))).toEqual([address]);
   });
 
+  it.each([1, 2, 3, 4, 5, 6, 7, 8, 9])('always shows the Life Cycle year, Year %i included', (year) => {
+    // Years 2, 3, 6, 7 and 8 grade Neutral; they show anyway, with the grade unchanged
+    const grade = [1, 4, 9].includes(year) ? 'F' : year === 5 ? 'A' : 'Neutral';
+    const lifeCycle = item({ pillar: 2, section: 'Life Cycle', grade, source: `Life Cycle Year ${year}` });
+    expect(getReportItems(pillarOf([lifeCycle]))).toEqual([lifeCycle]);
+  });
+
   it('leaves out neutral placements and shows each planet once', () => {
     const items = [
       item({ planet: 'Mars', house: 2, grade: 'Neutral' }),

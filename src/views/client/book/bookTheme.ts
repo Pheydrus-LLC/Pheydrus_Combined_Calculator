@@ -5,6 +5,7 @@ const GRADE: Record<string, { border: string; bg: string; text: string }> = {
   B: { border: '#60A5FA', bg: 'rgba(96,165,250,0.1)', text: '#60A5FA' },
   C: { border: '#D4A843', bg: 'rgba(212,168,67,0.1)', text: '#D4A843' },
   F: { border: '#F87171', bg: 'rgba(248,113,113,0.1)', text: '#F87171' },
+  Neutral: { border: '#8E88B0', bg: 'rgba(160,152,192,0.12)', text: '#B8B2D8' },
 };
 
 export const BOOK = {

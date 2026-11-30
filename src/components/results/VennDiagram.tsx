@@ -7,7 +7,7 @@
 const VENN_DARK = '/images/venn-dark.png';
 const VENN_LIGHT = '/images/venn-light.png';
 const VENN_ALT =
-  'Venn diagram of three overlapping circles: Identity / Personality (Pillar 1), Timing (Pillar 2) and Environment (Pillar 3), with Full Alignment where all three meet';
+  'Venn diagram of three overlapping circles: Identity / Personality (Force 1), Timing (Force 2) and Environment (Force 3), with Full Alignment where all three meet';
 
 export function VennDiagram({ width = 200, withPrintVersion = false }: { width?: number; withPrintVersion?: boolean }) {
   const height = Math.round((width * 228) / 240);

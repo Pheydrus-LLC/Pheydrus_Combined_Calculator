@@ -3,17 +3,17 @@
  * Planet classifications, angular houses, and grading thresholds
  *
  * OWNER OVERRIDE: These classifications take precedence over the source PDFs.
- * - Mars is malefic in Pillars 1 and 3
- * - Neptune is malefic in all 3 Pillars
- * - Jupiter is benefic in all 3 Pillars
- * - Sun is benefic in all 3 Pillars
+ * - Mars is malefic in Forces 1 and 3
+ * - Neptune is malefic in all 3 Forces
+ * - Jupiter is benefic in all 3 Forces
+ * - Sun is benefic in all 3 Forces
  */
 
 // Pheydrus Angular Houses (NOT traditional {1,4,7,10})
 export const PHEYDRUS_ANGULAR_HOUSES = new Set([1, 5, 7, 10]);
 
 // ---------------------------------------------------------------------------
-// Pillar 1 — IDENTITY (Natal)
+// Force 1 — IDENTITY (Natal)
 // ---------------------------------------------------------------------------
 export const PILLAR_1_MALEFICS = new Set(['Pluto', 'Saturn', 'Uranus', 'Mars', 'Neptune']);
 export const PILLAR_1_BENEFICS = new Set(['Sun', 'Moon', 'Venus', 'Jupiter']);
@@ -22,7 +22,7 @@ export const PILLAR_1_SOFT_SPOT_PLANETS = new Set(['Sun', 'Venus']);
 export const PILLAR_1_SOFT_SPOT_HOUSES = new Set([8, 12]);
 
 // ---------------------------------------------------------------------------
-// Pillar 2 — TIMING (Transits)
+// Force 2 — TIMING (Transits)
 // ---------------------------------------------------------------------------
 export const PILLAR_2_MALEFICS = new Set(['Neptune', 'Pluto', 'Saturn', 'Uranus']);
 // Benefics captured but NOT scored (short duration)
@@ -31,14 +31,14 @@ export const PILLAR_2_BENEFICS = new Set(['Sun', 'Moon', 'Venus', 'Jupiter']);
 export const PILLAR_2_PRESSURE_HOUSES = new Set([2, 6, 8, 11]);
 
 // ---------------------------------------------------------------------------
-// Pillar 3 — ENVIRONMENT (Relocation)
+// Force 3 — ENVIRONMENT (Relocation)
 // ---------------------------------------------------------------------------
 export const PILLAR_3_MALEFICS = new Set(['Neptune', 'Pluto', 'Saturn', 'Uranus', 'Mars']);
 export const PILLAR_3_BENEFICS = new Set(['Sun', 'Moon', 'Venus', 'Jupiter']);
-// Sun or Venus in 8th or 12th house at current location → F (mirrors Pillar 1 soft-spot rule)
+// Sun or Venus in 8th or 12th house at current location → F (mirrors Force 1 soft-spot rule)
 export const PILLAR_3_SOFT_SPOT_PLANETS = new Set(['Sun', 'Venus']);
 export const PILLAR_3_SOFT_SPOT_HOUSES = new Set([8, 12]);
-// Outer malefics in pressure houses → C (mirrors Pillar 2 pressure rule; Mars excluded)
+// Outer malefics in pressure houses → C (mirrors Force 2 pressure rule; Mars excluded)
 export const PILLAR_3_PRESSURE_PLANETS = new Set(['Neptune', 'Pluto', 'Saturn', 'Uranus']);
 export const PILLAR_3_PRESSURE_HOUSES = new Set([2, 6, 8, 11]);
 

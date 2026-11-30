@@ -3,14 +3,14 @@
  *
  * /client/book       where clients land after the assessment (results + intake come in the route state)
  * /client/book?id=…  the same, from a saved report; reloads it from storage if the route state is gone
- * /client/book/demo  the sample client, for previewing
+ * /client/book/demo  the sample client, for previewing (?goal=love: with a love goal)
  */
 
 import { useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import type { ConsolidatedResults } from '../../models';
 import type { ClientIntakeData } from '../../models/clientIntake';
-import { DEMO_INTAKE, DEMO_RESULTS } from '../../data/demoClientReport';
+import { DEMO_RESULTS, getDemoIntake } from '../../data/demoClientReport';
 import { buildBookPages } from './book/bookPages';
 import { BookViewer } from './book/BookViewer';
 import { BOOK } from './book/bookTheme';
@@ -57,14 +57,14 @@ export function InvisibleForcesBookPage({ demo = false }: { demo?: boolean }) {
   }, [reportId, routeState]);
 
   const book = useMemo(() => {
-    const state: ReportState | null = demo ? { results: DEMO_RESULTS, intake: DEMO_INTAKE } : (routeState ?? fetched);
+    const state: ReportState | null = demo ? { results: DEMO_RESULTS, intake: getDemoIntake(location.search) } : (routeState ?? fetched);
     if (!state?.results?.diagnostic) return null;
     // "Scroll mode": the same report as one long page; its Book mode button brings you back to this page
     const scrollPath = reportId ? `/client/results?id=${encodeURIComponent(reportId)}` : '/client/results';
     const onOpenReport = (page = 0) =>
       navigate(scrollPath, { state: { results: state.results, intake: state.intake, bookPage: page, bookDemo: demo } });
     return { pages: buildBookPages(state.results, state.intake, { onOpenReport: () => onOpenReport() }), onOpenReport };
-  }, [demo, routeState, fetched, reportId, navigate]);
+  }, [demo, location.search, routeState, fetched, reportId, navigate]);
 
   if (isFetching) return <Notice title="Opening your report…" />;
   if (!book) {

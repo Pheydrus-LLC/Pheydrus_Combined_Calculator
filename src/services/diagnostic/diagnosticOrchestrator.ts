@@ -1,6 +1,6 @@
 /**
  * Angular Diagnostic Orchestrator
- * Coordinates running the Three Pillars grading after the 5 calculators complete.
+ * Coordinates running the Three Forces grading after the 5 calculators complete.
  *
  * 1. Computes destination planet houses (async — Swiss Ephemeris)
  * 2. Runs the grading engine (sync — pure computation)
@@ -25,7 +25,7 @@ export async function runAngularDiagnostic(
   results: ConsolidatedResults,
   formData: FormData
 ): Promise<AngularDiagnosticResult> {
-  // Compute destination planet houses for Pillar 3A
+  // Compute destination planet houses for Force 3A
   let destinationPlanetHouses = null;
 
   if (

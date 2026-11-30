@@ -1,5 +1,5 @@
 /**
- * One card of the Pillar Repair Kit: a pillar's free resources, tinted in that
+ * One card of the Force Repair Kit: a pillar's free resources, tinted in that
  * pillar's Venn-diagram colour. Used by the report and the book.
  */
 
@@ -10,7 +10,7 @@ const INTER = "'Inter', Arial, sans-serif";
 
 const FREE_GREEN = '#1E7B45';
 
-// Pillar colours match the three circles of the Venn diagram.
+// Force colours match the three circles of the Venn diagram.
 const RESOURCE_CARD_THEME: Record<
  1 | 2 | 3,
  { background: string; border: string; accent: string; button: string; buttonText: string }

@@ -1,6 +1,6 @@
 /** Controls shared by both book viewers: screen-size check, swipes and arrow keys. */
 
-import { useEffect, useRef, useState } from 'react';
+import { createContext, useEffect, useRef, useState } from 'react';
 import type { PointerEvent } from 'react';
 
 /** Screens this size or bigger get the two-page book; smaller ones get one page at a time. */
@@ -55,3 +55,6 @@ export function useArrowKeys(onNext: () => void, onPrev: () => void) {
     return () => window.removeEventListener('keydown', onKey);
   }, [onNext, onPrev]);
 }
+
+/** Lets a page jump the book to another page (the Table of Contents entries). Outside a viewer it does nothing. */
+export const BookNavContext = createContext<(index: number) => void>(() => {});

@@ -30,6 +30,8 @@ import {
 import { PILLAR_VOICE_NOTES } from '../../data/pillarVoiceNotes';
 import { VoiceNotePlayer } from '../../components/results/VoiceNotePlayer';
 import { getReportItems } from '../../services/diagnostic/reportItems';
+import { LifeCycleStrip } from '../../components/results/LifeCycleStrip';
+import { LoveBlock } from '../../components/results/LoveBlock';
 import { getFindingContent } from '../../services/diagnostic/findingContent';
 import { ResourceCardBox } from '../../components/results/ResourceCardBox';
 import { VennDiagram } from '../../components/results/VennDiagram';
@@ -67,6 +69,7 @@ const GRADE_COLOR: Record<string, { border: string; bg: string; text: string }> 
  B: { border: '#60A5FA', bg: 'rgba(96,165,250,0.1)', text: '#60A5FA' },
  C: { border: '#D4A843', bg: 'rgba(212,168,67,0.1)', text: '#D4A843' },
  F: { border: '#F87171', bg: 'rgba(248,113,113,0.1)', text: '#F87171' },
+ Neutral: { border: '#8E88B0', bg: 'rgba(160,152,192,0.12)', text: '#B8B2D8' },
 };
 
 function gradeColor(g: string) {
@@ -133,7 +136,7 @@ function TestimonialCard({ quote, attribution }: { quote: string; attribution: s
  );
 }
 
-// ── Pillar timeline ───────────────────────────────────────────────────────────
+// ── Force timeline ───────────────────────────────────────────────────────────
 
 function getPillar2MaxEndYear(
  pillar2Items: GradeItem[],
@@ -355,6 +358,7 @@ function AspectCard({
  <strong style={{ color: '#16a34a' }}>✅ Do This:</strong>{' '}
  {libraryEntry.steps[1]}
  </p>
+ {content.love && <LoveBlock love={content.love} font={INTER} />}
  {content.disclaimer && (
  <p style={{ fontFamily: CORMORANT, fontSize: '0.85rem', fontStyle: 'italic', color: '#C9A84C', lineHeight: 1.5, margin: '8px 0 0', paddingLeft: '10px', borderLeft: '2px solid #C9A84C' }}>
  *{' '}
@@ -426,6 +430,7 @@ function AspectCard({
  {endYear ? ` · thru ${endYear}` : ''}
  </span>
  </div>
+ {item.section === 'Life Cycle' && <LifeCycleStrip item={item} font={INTER} />}
  <p
  style={{
  fontFamily: INTER,
@@ -454,6 +459,7 @@ function AspectCard({
  </p>
  </div>
  )}
+ {content.love && <LoveBlock love={content.love} font={INTER} />}
  {content.disclaimer && (
  <p style={{ fontFamily: CORMORANT, fontSize: '0.85rem', fontStyle: 'italic', color: '#C9A84C', lineHeight: 1.5, margin: '8px 0 0', paddingLeft: '10px', borderLeft: '2px solid #C9A84C' }}>
  *{' '}
@@ -467,7 +473,7 @@ function AspectCard({
  );
 }
 
-// ── Pillar deep-dive card ─────────────────────────────────────────────────────
+// ── Force deep-dive card ─────────────────────────────────────────────────────
 
 const PILLAR_BADGE_STYLE: Record<1 | 2 | 3, CSSProperties> = {
  1: { background: 'rgba(248,113,113,0.12)', color: '#F87171', border: '1px solid rgba(248,113,113,0.4)' },
@@ -478,7 +484,7 @@ const PILLAR_BADGE_STYLE: Record<1 | 2 | 3, CSSProperties> = {
 const REPORT_SECTIONS: Array<{ id: string; label: string }> = [
  { id: 'cover', label: 'Overview' },
  { id: 'pattern', label: 'Why This Happens' },
- { id: 'pillars', label: '3-Pillar Breakdown' },
+ { id: 'pillars', label: '3-Force Breakdown' },
  { id: 'solution', label: 'Your Solution' },
  { id: 'next-steps', label: 'Next Steps' },
  { id: 'actions', label: 'Export & Reset' },
@@ -548,7 +554,7 @@ function PillarDeepDiveCard({
  fontFamily: INTER,
  }}
  >
- PILLAR {index}
+ FORCE {index}
  </span>
  <span
  style={{ fontFamily: CORMORANT, fontSize: '2rem', fontWeight: 700, color: '#E8DEFF' }}
@@ -642,7 +648,7 @@ function PillarDeepDiveCard({
  fontFamily: INTER,
  }}
  >
- No significant pressure in this pillar - this dimension is working in your favor.
+ No significant pressure in this force - this dimension is working in your favor.
  </p>
  ) : (
  scoringItems.map((item, i) => (
@@ -1461,7 +1467,7 @@ export function InvisibleForcesResultsPage() {
  marginTop: '2px',
  }}
  >
- Proprietary 3-Pillar Analysis
+ Proprietary 3-Force Analysis
  </div>
  </div>
  <div style={{ textAlign: 'right' }}>
@@ -1643,21 +1649,21 @@ export function InvisibleForcesResultsPage() {
  const rows = [
  {
  label: 'Identity',
- sub: 'Pillar 1',
+ sub: 'Force 1',
  pct: p1pct,
  color: '#F87171',
  grade: getPillarLetterGrade(p1),
  },
  {
  label: 'Timing',
- sub: 'Pillar 2',
+ sub: 'Force 2',
  pct: p2pct,
  color: '#C9A84C',
  grade: getPillarLetterGrade(p2),
  },
  {
  label: 'Environment',
- sub: 'Pillar 3',
+ sub: 'Force 3',
  pct: p3pct,
  color: '#9a7d4e',
  grade: getPillarLetterGrade(p3),
@@ -1983,7 +1989,7 @@ export function InvisibleForcesResultsPage() {
  </div>
  </section>
 
- {/* ── SECTION 3: PILLAR BREAKDOWN ── */}
+ {/* ── SECTION 3: FORCE BREAKDOWN ── */}
 
  <section id="pillars" data-report-section style={{ scrollMarginTop: '120px' }}>
  <div>
@@ -2012,7 +2018,7 @@ export function InvisibleForcesResultsPage() {
  {...pillarCardProps(p3, 3, PILLAR_TITLES[3].title, PILLAR_TITLES[3].subtitle)}
  />
  <TestimonialCard
- quote="e.g. - 'The environment piece was the one I almost skipped. After my Pillar 3 session I raised my rates by 40% and signed my highest-paying client that same week. The address work is real.'"
+ quote="e.g. - 'The environment piece was the one I almost skipped. After my Force 3 session I raised my rates by 40% and signed my highest-paying client that same week. The address work is real.'"
  attribution="Priya K., New York"
  />
  </div>
@@ -2120,7 +2126,7 @@ export function InvisibleForcesResultsPage() {
  margin: '0 0 6px',
  }}
  >
- Your Pillar Repair Kit
+ Your Invisible Forces Repair Kit
  </h2>
  <p
  style={{
@@ -2131,10 +2137,10 @@ export function InvisibleForcesResultsPage() {
  lineHeight: 1.6,
  }}
  >
- You don't have to repair each pillar alone. Below you'll find our state-of-the-art starter
+ You don't have to repair each force alone. Below you'll find our state-of-the-art starter
  resources, designed to target each invisible force.{' '}
  <strong>{PILLAR_RESOURCES.length} free resources</strong>, the full repair kit, at your
- fingertips. Start with the pillar that scored lowest.
+ fingertips. Start with the force that scored lowest.
  </p>
  <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
  {PILLAR_RESOURCE_CARDS.map((card) => (

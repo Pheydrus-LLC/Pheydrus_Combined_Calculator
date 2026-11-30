@@ -8,7 +8,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import type { BookPage } from './bookPages';
 import { BOOK } from './bookTheme';
-import { useWideScreen } from './bookControls';
+import { useWideScreen, BookNavContext } from './bookControls';
 import { SpreadViewer } from './SpreadViewer';
 import { StoryViewer } from './StoryViewer';
 
@@ -107,7 +107,9 @@ export function BookViewer({
 
   return (
     <div style={{ minHeight: '100dvh', background: BOOK.backdrop, color: BOOK.ink }}>
-      {wide ? <SpreadViewer {...viewerProps} /> : <StoryViewer {...viewerProps} />}
+      <BookNavContext.Provider value={goTo}>
+        {wide ? <SpreadViewer {...viewerProps} /> : <StoryViewer {...viewerProps} />}
+      </BookNavContext.Provider>
       {contentsOpen && (
         <ContentsMenu
           chapters={chapters}

@@ -30,7 +30,7 @@ function renderDiagnosticSection(diagnostic: AngularDiagnosticResult): string {
       <div style="display: flex; justify-content: space-between; align-items: center;">
         <div>
           <h2 style="margin: 0; border: none; padding: 0;">Angular Diagnostic</h2>
-          <p style="margin: 4px 0 0; color: #666; font-size: 12px;">The Three Pillars Model — Identity, Timing, Environment</p>
+          <p style="margin: 4px 0 0; color: #666; font-size: 12px;">The Three Forces Model — Identity, Timing, Environment</p>
         </div>
         <div style="display: flex; align-items: center; gap: 15px;">
           <div style="text-align: center;">
@@ -48,7 +48,7 @@ function renderDiagnosticSection(diagnostic: AngularDiagnosticResult): string {
       </div>
     </div>
 
-    <!-- Pillars -->
+    <!-- Forces -->
     <div style="padding: 15px 20px;">
       ${diagnostic.pillars
         .map(
@@ -56,7 +56,7 @@ function renderDiagnosticSection(diagnostic: AngularDiagnosticResult): string {
       <div style="margin-bottom: 15px; border: 1px solid #e5e7eb; border-radius: 6px; overflow: hidden;">
         <div style="background: #f9fafb; padding: 10px 15px; display: flex; justify-content: space-between; align-items: center;">
           <div>
-            <strong style="color: #1f2937;">Pillar ${pillar.pillar}: ${pillar.name}</strong>
+            <strong style="color: #1f2937;">Force ${pillar.pillar}: ${pillar.name}</strong>
             <span style="color: #6b7280; font-size: 12px; margin-left: 8px;">${escapeHtml(pillar.description)}</span>
           </div>
           <div>
@@ -81,7 +81,7 @@ function renderDiagnosticSection(diagnostic: AngularDiagnosticResult): string {
             )
             .join('')}
         </div>`
-            : '<p style="padding: 10px 15px; color: #9ca3af; font-style: italic; margin: 0;">No data available for this pillar</p>'
+            : '<p style="padding: 10px 15px; color: #9ca3af; font-style: italic; margin: 0;">No data available for this force</p>'
         }
       </div>
       `

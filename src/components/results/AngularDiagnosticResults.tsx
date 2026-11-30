@@ -31,7 +31,7 @@ const GRADE_COLORS: Record<
   F: { bg: 'bg-red-50', text: 'text-red-700', border: 'border-red-400', label: 'Difficult' },
 };
 
-// Pillar colours: Identity=orange, Timing=blue, Environment=purple
+// Force colours: Identity=orange, Timing=blue, Environment=purple
 const PILLAR_COLORS = ['#f97316', '#3b82f6', '#8b5cf6'] as const;
 
 // ─── Pie chart ────────────────────────────────────────────────────────────────
@@ -249,7 +249,7 @@ function getGradeBadge(grade: GradeItem['grade']): string {
   return 'bg-gray-100 text-gray-500';
 }
 
-// ─── Pillar section ───────────────────────────────────────────────────────────
+// ─── Force section ───────────────────────────────────────────────────────────
 
 function PillarSection({ summary }: { summary: PillarSummary }) {
   const [isOpen, setIsOpen] = useState(true);
@@ -269,7 +269,7 @@ function PillarSection({ summary }: { summary: PillarSummary }) {
           </span>
           <div className="text-left">
             <h3 className="text-base font-semibold text-[#2d2a3e]">
-              Pillar {summary.pillar}: {summary.name}
+              Force {summary.pillar}: {summary.name}
             </h3>
             <p className="text-xs text-[#6b6188]">{summary.description}</p>
           </div>
@@ -299,7 +299,7 @@ function PillarSection({ summary }: { summary: PillarSummary }) {
       {isOpen && (
         <div className="px-5 py-4 bg-white">
           {summary.items.length === 0 ? (
-            <p className="text-sm text-gray-400 italic">No data available for this pillar</p>
+            <p className="text-sm text-gray-400 italic">No data available for this force</p>
           ) : (
             <div className="space-y-2">
               {summary.items.map((item, idx) => (
@@ -342,7 +342,7 @@ export function AngularDiagnosticResults({ result }: AngularDiagnosticResultsPro
             <div>
               <h2 className="text-lg font-semibold text-[#9a7d4e]">Angular Diagnostic</h2>
               <p className="text-sm text-[#6b6188] mt-1">
-                The Three Pillars Model — Identity, Timing, Environment
+                The Three Forces Model — Identity, Timing, Environment
               </p>
             </div>
             <div className="flex items-center gap-4">
@@ -392,7 +392,7 @@ export function AngularDiagnosticResults({ result }: AngularDiagnosticResultsPro
           </div>
         </div>
 
-        {/* Pillar sections */}
+        {/* Force sections */}
         <div className="p-6 bg-white space-y-4">
           {result.pillars.map((pillar) => (
             <PillarSection key={pillar.pillar} summary={pillar} />

@@ -32,7 +32,8 @@ export function applyKmsStyle(text: string): string {
   out = out.replace(/\b[Tt]his address forces\b/g, 'This address forces');
   out = out.replace(/\b[Tt]his address requires\b/g, 'This address requires');
 
-  // Clean awkward double connectors left by edits.
+  // Clean awkward double connectors left by edits (the capital pass below
+  // starts each new sentence with a capital).
   out = out.replace(/\s+-\s+and\s+/g, '. ');
   out = out.replace(/\s+-\s+/g, '. ');
 
@@ -44,6 +45,13 @@ export function applyKmsStyle(text: string): string {
   out = out.replace(/\s{2,}/g, ' ');
   out = out.replace(/\s+([,.;:!?])/g, '$1');
   out = out.trim();
+
+  // Dashes turned into full stops, and removed words ("Just do it." -> "do it."),
+  // can leave a sentence starting lowercase: every sentence starts with a
+  // capital, except after an abbreviation (e.g., i.e., vs., etc.).
+  out = out.replace(/(^|[.?!]\s+)([a-z])/g, (match: string, before: string, first: string, at: number) =>
+    /\b(?:e\.g|i\.e|vs|etc)\.\s+$/i.test(out.slice(0, at + before.length)) ? match : before + first.toUpperCase(),
+  );
 
   return out;
 }

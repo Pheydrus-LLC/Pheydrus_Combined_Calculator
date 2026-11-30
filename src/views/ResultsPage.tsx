@@ -39,7 +39,7 @@ export function ResultsPage() {
     <div className="py-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-4xl font-bold text-[#2d2a3e] mb-2">Pheydrus Proprietary 3-Pillar Analysis</h1>
+        <h1 className="text-4xl font-bold text-[#2d2a3e] mb-2">Pheydrus Proprietary 3-Force Analysis</h1>
         <p className="text-[#6b6188]">
           Complete analysis for {results.userInfo.name}
         </p>

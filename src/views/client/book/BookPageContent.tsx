@@ -3,6 +3,7 @@
  * list itself (which pages, in what order) is built in bookPages.tsx.
  */
 
+import { useContext } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import type { ReportContext } from '../../../services/diagnostic/reportContext';
 import type { FindingContent } from '../../../services/diagnostic/findingContent';
@@ -27,7 +28,11 @@ import { renderHouseWheel } from '../../../utils/houseWheel';
 import { VoiceNotePlayer } from '../../../components/results/VoiceNotePlayer';
 import { ResourceCardBox } from '../../../components/results/ResourceCardBox';
 import { VennDiagram } from '../../../components/results/VennDiagram';
+import { LifeCycleStrip } from '../../../components/results/LifeCycleStrip';
+import { LoveBlock } from '../../../components/results/LoveBlock';
 import { BOOK } from './bookTheme';
+import { BookNavContext } from './bookControls';
+import type { ContentsEntry } from './bookPages';
 
 // ── Building blocks ──────────────────────────────────────────────────────────
 
@@ -237,6 +242,92 @@ export function BackCoverPage({ onOpenReport }: { onOpenReport?: () => void }) {
   );
 }
 
+// ── Table of Contents ────────────────────────────────────────────────────────
+
+/** One or more pages listing every chapter and its lettered parts; tapping a line opens that page */
+export function ContentsPage({
+  entries,
+  totals,
+  continued,
+  compact = false,
+}: {
+  entries: ContentsEntry[];
+  totals?: { chapters: number; sections: number; pages: number };
+  continued?: boolean;
+  /** Tighter lines, for a long report, so the contents still fit on two pages */
+  compact?: boolean;
+}) {
+  const goTo = useContext(BookNavContext);
+  // Line sizes: [normal, compact]
+  const fit = <T,>(normal: T, tight: T) => (compact ? tight : normal);
+  return (
+    <>
+      <Eyebrow>{continued ? 'Table of Contents · continued' : 'Inside your report'}</Eyebrow>
+      {!continued && <Title>Table of Contents</Title>}
+      {totals && (
+        <Body style={{ marginBottom: fit('16px', '10px'), fontSize: fit('0.95rem', '0.85rem') }}>
+          {totals.chapters} chapters, {totals.sections} sections and {totals.pages} pages, written for your chart, your timing and
+          your address.
+        </Body>
+      )}
+      <ol style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+        {entries.map((e) => {
+          const chapter = e.level === 'chapter';
+          return (
+            <li key={`${e.code}-${e.page}-${e.title}`}>
+              <button
+                type="button"
+                onClick={() => goTo(e.page)}
+                style={{
+                  width: '100%',
+                  display: 'flex',
+                  alignItems: 'baseline',
+                  gap: '10px',
+                  padding: chapter ? fit('9px 0 4px', '5px 0 2px') : fit('3px 0 3px 14px', '1px 0 1px 14px'),
+                  marginTop: chapter ? fit('6px', '3px') : 0,
+                  background: 'transparent',
+                  border: 'none',
+                  borderTop: chapter ? `1px solid ${BOOK.line}` : 'none',
+                  cursor: 'pointer',
+                  textAlign: 'left',
+                  color: BOOK.ink,
+                }}
+              >
+                <span
+                  style={{
+                    minWidth: chapter ? '22px' : '26px',
+                    fontFamily: BOOK.sans,
+                    fontSize: chapter ? '0.8rem' : '0.72rem',
+                    fontWeight: 700,
+                    color: BOOK.goldText,
+                  }}
+                >
+                  {e.code || (chapter ? '✦' : '·')}
+                </span>
+                <span
+                  style={{
+                    flex: 1,
+                    minWidth: 0,
+                    fontFamily: chapter ? BOOK.serif : BOOK.sans,
+                    fontSize: chapter ? fit('1.02rem', '0.92rem') : fit('0.82rem', '0.74rem'),
+                    fontWeight: chapter ? 700 : 400,
+                    lineHeight: 1.35,
+                    color: chapter ? BOOK.ink : BOOK.text,
+                  }}
+                >
+                  {e.title}
+                </span>
+                <span aria-hidden="true" style={{ flex: '0 0 18px', borderBottom: `1px dotted ${BOOK.muted}`, opacity: 0.6, alignSelf: 'center' }} />
+                <span style={{ fontFamily: BOOK.sans, fontSize: '0.74rem', color: BOOK.muted, minWidth: '18px', textAlign: 'right' }}>{e.page + 1}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+    </>
+  );
+}
+
 // ── Overview ─────────────────────────────────────────────────────────────────
 
 export function ScorePage({ ctx, date }: { ctx: ReportContext; date: string }) {
@@ -263,7 +354,7 @@ export function ScorePage({ ctx, date }: { ctx: ReportContext; date: string }) {
             <div key={n}>
               <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: '6px' }}>
                 <span style={{ fontFamily: BOOK.sans, fontSize: '0.9rem', fontWeight: 700, color: BOOK.ink }}>
-                  {PILLAR_TITLES[n].title} <span style={{ fontWeight: 500, fontSize: '0.75rem', color: BOOK.muted }}>Pillar {n}</span>
+                  {PILLAR_TITLES[n].title} <span style={{ fontWeight: 500, fontSize: '0.75rem', color: BOOK.muted }}>Force {n}</span>
                 </span>
                 <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <span style={{ fontFamily: BOOK.sans, fontSize: '0.88rem', fontWeight: 700, color: PILLAR_BAR[n] }}>{share}%</span>
@@ -370,7 +461,7 @@ export function ForcesPage() {
   );
 }
 
-// ── Pillar chapters ──────────────────────────────────────────────────────────
+// ── Force chapters ──────────────────────────────────────────────────────────
 
 /** Gold-cream of the chapter title pages */
 const CHAPTER_BACKGROUND = 'radial-gradient(ellipse 80% 65% at 50% 42%, #FCF7EA 0%, #F3E7C9 68%, #E8D7AE 100%)';
@@ -392,13 +483,13 @@ function ChapterTitlePage({ n, title, subtitle, children }: { n: number; title: 
   );
 }
 
-/** A pillar chapter's title page: "Chapter 1 · Pillar 1, Identity", its subtitle and HeyJune's voice note */
+/** A pillar chapter's title page: "Chapter 1 · Force 1, Identity", its subtitle and HeyJune's voice note */
 export function ChapterOpenerPage({ ctx, n, risingSign }: { ctx: ReportContext; n: 1 | 2 | 3; risingSign?: string }) {
   const pillar = ctx.pillars[n - 1];
   const grade = getPillarLetterGrade(pillar);
   const note = PILLAR_VOICE_NOTES[n];
   return (
-    <ChapterTitlePage n={n} title={`Pillar ${n}, ${PILLAR_TITLES[n].title}`} subtitle={PILLAR_TITLES[n].subtitle}>
+    <ChapterTitlePage n={n} title={`Force ${n}, ${PILLAR_TITLES[n].title}`} subtitle={PILLAR_TITLES[n].subtitle}>
       {note && (
         <div style={{ width: '100%', maxWidth: '380px', textAlign: 'left' }}>
           <VoiceNotePlayer src={note.src} label={note.label} variant={n - 1} tone="light" />
@@ -409,7 +500,7 @@ export function ChapterOpenerPage({ ctx, n, risingSign }: { ctx: ReportContext; 
         {PILLAR_CALLOUT[n](ctx.goalShort, ctx.location).replace(/:\s*$/, '.')}
       </p>
       <div style={{ fontFamily: BOOK.sans, fontSize: '0.72rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#7A6A48' }}>
-        Pillar grade <strong style={{ color: grade === 'A' ? '#15803d' : grade === 'C' ? '#9A6B00' : '#B42318', fontSize: '0.95rem' }}>{grade}</strong>
+        Force grade <strong style={{ color: grade === 'A' ? '#15803d' : grade === 'C' ? '#9A6B00' : '#B42318', fontSize: '0.95rem' }}>{grade}</strong>
       </div>
       {n === 1 && risingSign && (
         <div style={{ fontFamily: BOOK.sans, fontSize: '0.72rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#7A6A48', marginTop: '8px' }}>
@@ -461,6 +552,7 @@ export function FindingPage({
           {item.house && <div style={{ fontFamily: BOOK.sans, fontSize: '0.62rem', color: BOOK.muted, marginTop: '2px' }}>House {item.house}</div>}
         </div>
       </div>
+      {item.section === 'Life Cycle' && <LifeCycleStrip item={item} font={BOOK.sans} />}
       {content.fallback?.mirror && <Quote>"{content.fallback.mirror}"</Quote>}
       {content.library && (
         <>
@@ -501,6 +593,27 @@ export function FindingPage({
 }
 
 // ── Your solution ────────────────────────────────────────────────────────────
+
+/** The Relationships Cheat Code page that follows a finding it covers; rose-accented when the client's goal is love */
+export function LoveFindingPage({ content, n }: { content: FindingContent; n: 1 | 2 | 3 }) {
+  const love = content.love!;
+  const rose = '#F0A3C0';
+  return (
+    <>
+      <Eyebrow color={love.highlighted ? rose : PILLAR_ACCENT[n]}>
+        Chapter {n} · {PILLAR_TITLES[n].title} · In Love &amp; Relationships
+      </Eyebrow>
+      <h3 style={{ fontFamily: BOOK.sans, fontSize: '1.1rem', fontWeight: 700, color: BOOK.ink, margin: '0 0 4px', lineHeight: 1.35 }}>
+        {love.highlighted ? '💞 ' : ''}
+        {content.label}
+      </h3>
+      <div style={{ fontFamily: BOOK.serif, fontStyle: 'italic', fontSize: '1.05rem', color: love.highlighted ? rose : BOOK.muted, marginBottom: '4px' }}>
+        What this placement means for love
+      </div>
+      <LoveBlock love={love} font={BOOK.sans} size="0.95rem" showHeading={false} />
+    </>
+  );
+}
 
 export function SolutionOpenerPage() {
   return <ChapterTitlePage n={4} title="Your Solution" subtitle="Your Roadmap Out of the Pattern" />;
@@ -585,17 +698,17 @@ export function RoadmapPillarsPage({ fromPillar }: { fromPillar: number }) {
   );
 }
 
-// ── Pillar Repair Kit ────────────────────────────────────────────────────────
+// ── Force Repair Kit ────────────────────────────────────────────────────────
 
 export function RepairKitIntroPage() {
   return (
     <>
-      <Eyebrow>Your Pillar Repair Kit</Eyebrow>
-      <Title size="2.1rem">Your Pillar Repair Kit</Title>
+      <Eyebrow>Your Invisible Forces Repair Kit</Eyebrow>
+      <Title size="2.1rem">Your Invisible Forces Repair Kit</Title>
       <Body>
-        You don't have to repair each pillar alone. Below you'll find our state-of-the-art starter resources, designed to target
+        You don't have to repair each force alone. Below you'll find our state-of-the-art starter resources, designed to target
         each invisible force. <strong style={{ color: BOOK.ink }}>{PILLAR_RESOURCES.length} free resources</strong>, the full
-        repair kit, at your fingertips. Start with the pillar that scored lowest.
+        repair kit, at your fingertips. Start with the force that scored lowest.
       </Body>
       <Eyebrow>Inside your kit</Eyebrow>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -621,7 +734,7 @@ export function RepairKitPage({ index }: { index: number }) {
   return (
     <>
       <Eyebrow color={PILLAR_ACCENT[card.pillar]}>
-        Your Pillar Repair Kit · Pillar {card.pillar} · {PILLAR_TITLES[card.pillar].title}
+        Your Invisible Forces Repair Kit · Force {card.pillar} · {PILLAR_TITLES[card.pillar].title}
       </Eyebrow>
       <ResourceCardBox card={card} size="page" />
     </>

@@ -10,14 +10,16 @@ const GRADE_ORDER: Record<string, number> = { F: 0, C: 1, A: 2, Neutral: 3 };
 const isFooterSection = (i: GradeItem) => i.section === 'Life Cycle' || i.section === 'Address';
 
 /**
- * Pressures (F, C) and positives (A); neutral placements are left out.
+ * Pressures (F, C) and positives (A); neutral placements are left out,
+ * except the Life Cycle year, which always shows so clients see where they
+ * are in their 1-9 cycle (its grade and the score are unchanged).
  * Each planet shows once per pillar. Order: F, then C, then A, with
  * Life Cycle and Address findings last regardless of grade.
  */
 export function getReportItems(pillar: PillarSummary): GradeItem[] {
   const seenPlanets = new Set<string>();
   const items = pillar.items.filter((i) => {
-    if (i.grade !== 'F' && i.grade !== 'C' && i.grade !== 'A') return false;
+    if (i.section !== 'Life Cycle' && i.grade !== 'F' && i.grade !== 'C' && i.grade !== 'A') return false;
     if (i.planet) {
       if (seenPlanets.has(i.planet)) return false;
       seenPlanets.add(i.planet);

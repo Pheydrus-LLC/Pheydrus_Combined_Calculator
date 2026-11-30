@@ -93,25 +93,25 @@ export const PATTERN_COPY = {
 export const LEGEND_CARDS = [
   {
     dot: '#C9A84C',
-    label: 'IDENTITY/PERSONALITY - PILLAR 1',
+    label: 'IDENTITY/PERSONALITY - FORCE 1',
     question: `Have people always called you 'too much' - or felt emotions more intensely, like you were wired differently from birth?`,
     desc: `Your permanent, energetic blueprint. Just as how you didn't choose your eye color or height, you are also born with certain personality traits. Once you become aware of them and learn how to channel them in a productive way, it could become your greatest asset.`,
   },
   {
     dot: '#9B8EC4',
-    label: 'PLANETARY TIMING - PILLAR 2',
+    label: 'PLANETARY TIMING - FORCE 2',
     question: `Did life suddenly shift - a separation, unexpected move, sudden urge to quit your job - even when you weren't asking for change?`,
     desc: `Slow-moving planets define your current window. Knowing when it lifts gives you a timeline, not an open question mark.`,
   },
   {
     dot: '#5BB5A5',
-    label: 'ENVIRONMENT - PILLAR 3',
+    label: 'ENVIRONMENT - FORCE 3',
     question: `Ever since you moved to your current city, does it feel harder to be yourself - like opportunities now require twice the effort?`,
     desc: `Your address carries a frequency. It amplifies or dampens everything else in your chart - and it's the most immediately actionable layer.`,
   },
 ];
 
-// ── Pillars ──────────────────────────────────────────────────────────────────
+// ── Forces ──────────────────────────────────────────────────────────────────
 
 export const PILLAR_TITLES: Record<1 | 2 | 3, { title: string; subtitle: string }> = {
   1: { title: 'Identity', subtitle: 'Your Energetic Blueprint' },
@@ -120,7 +120,7 @@ export const PILLAR_TITLES: Record<1 | 2 | 3, { title: string; subtitle: string 
 };
 
 export const PILLAR_CALLOUT: Record<1 | 2 | 3, (goal: string, loc: string) => string> = {
-  1: (goal) => `Here is how Pillar 1 is specifically blocking your goal of ${goal}:`,
+  1: (goal) => `Here is how Force 1 is specifically blocking your goal of ${goal}:`,
   2: (goal) => `Here is how your current timing window is directly affecting your ability to reach ${goal}:`,
   3: (goal, loc) =>
     `Here is how your current address${loc ? ` in ${loc}` : ''} is interacting with your goal of ${goal}:`,

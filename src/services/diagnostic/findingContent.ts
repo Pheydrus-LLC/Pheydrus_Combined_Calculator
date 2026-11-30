@@ -9,6 +9,7 @@ import type { GradeItem } from '../../models/diagnostic';
 import type { PlanetaryTransit } from '../../models/calculators';
 import { getLibraryEntry, getDefaultSteps2 } from '../../data/planetHouseLibrary';
 import { getMirrorLine, getTransmuteLine } from '../../data/reportCopy';
+import { getLoveEntry, goalMentionsLove } from '../../data/loveLibrary';
 import {
   getItemInterpretation,
   getTransitEndYear,
@@ -35,6 +36,12 @@ export interface FindingContent {
   fallback: { mirror: string | null; interpretation: string; transmute: string | null } | null;
   /** Small print shown under the finding (address findings only) */
   disclaimer: string | null;
+  /**
+   * Relationships Cheat Code advice for this placement, if it has any.
+   * Highlighted when the client's goal mentions love or relationships;
+   * otherwise shown plainly.
+   */
+  love: { means: string; steps: [string, string]; highlighted: boolean } | null;
 }
 
 export const ADDRESS_DISCLAIMER =
@@ -57,6 +64,14 @@ export function getFindingContent(item: GradeItem, ctx: FindingContext): Finding
       ? getTransitEndYear(item.planet ?? '', ctx.transits)
       : null;
   const entry = getLibraryEntry(item.planet, item.house, item.pillar);
+  const loveEntry = getLoveEntry(item.planet, item.house, item.pillar);
+  const love = loveEntry
+    ? {
+        means: applyKmsStyle(loveEntry.means),
+        steps: [applyKmsStyle(loveEntry.practical), applyKmsStyle(loveEntry.empowering)] as [string, string],
+        highlighted: goalMentionsLove(ctx.goalText),
+      }
+    : null;
 
   if (entry) {
     return {
@@ -74,6 +89,7 @@ export function getFindingContent(item: GradeItem, ctx: FindingContext): Finding
       },
       fallback: null,
       disclaimer,
+      love,
     };
   }
 
@@ -89,5 +105,6 @@ export function getFindingContent(item: GradeItem, ctx: FindingContext): Finding
       transmute: getTransmuteLine(item),
     },
     disclaimer,
+    love,
   };
 }

@@ -49,11 +49,11 @@ const SANS = "'Inter', Arial, sans-serif";
 const LABELS = [
   { text: 'Identity /', x: 120, y: 34, size: 13, color: 'top', in: ['top'], out: ['left', 'right'] },
   { text: 'Personality', x: 120, y: 48, size: 13, color: 'top', in: ['top'], out: ['left', 'right'] },
-  { text: 'Pillar 1', x: 120, y: 61, size: 8.5, sans: true, color: 'pillar', in: ['top'], out: ['left', 'right'] },
+  { text: 'Force 1', x: 120, y: 61, size: 8.5, sans: true, color: 'pillar', in: ['top'], out: ['left', 'right'] },
   { text: 'Timing', x: 56, y: 172, size: 13, color: 'left', in: ['left'], out: ['top', 'right'] },
-  { text: 'Pillar 2', x: 56, y: 184, size: 8.5, sans: true, color: 'pillar', in: ['left'], out: ['top', 'right'] },
+  { text: 'Force 2', x: 56, y: 184, size: 8.5, sans: true, color: 'pillar', in: ['left'], out: ['top', 'right'] },
   { text: 'Environment', x: 184, y: 172, size: 12, color: 'right', in: ['right'], out: ['top', 'left'] },
-  { text: 'Pillar 3', x: 184, y: 184, size: 8.5, sans: true, color: 'pillar', in: ['right'], out: ['top', 'left'] },
+  { text: 'Force 3', x: 184, y: 184, size: 8.5, sans: true, color: 'pillar', in: ['right'], out: ['top', 'left'] },
   { text: 'Full', x: 120, y: 117, size: 10.5, italic: true, color: 'centre', in: ['top', 'left', 'right'], out: [] },
   { text: 'Alignment', x: 120, y: 129, size: 10.5, italic: true, color: 'centre', in: ['top', 'left', 'right'], out: [] },
 ];

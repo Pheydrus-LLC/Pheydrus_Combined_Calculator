@@ -3,7 +3,7 @@
  * Source: "Invisible Forces 1: Planet × Angular House Library" + "Money Houses Library" (Pheydrus Internal)
  *
  * Key format: `${PLANET_UPPERCASE}_${house}_${pillar}`
- * Pillar labels: natal (Pillar 1), transit (Pillar 2), environment (Pillar 3)
+ * Force labels: natal (Force 1), transit (Force 2), environment (Force 3)
  * Houses covered: Angular (1, 4, 7, 10) + Money (2, 6, 8)
  * 10th house uses Angular MC copy (same source for both Angular & Money 10th)
  */

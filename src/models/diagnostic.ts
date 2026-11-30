@@ -1,5 +1,5 @@
 /**
- * Angular Diagnostic — The Three Pillars Model
+ * Angular Diagnostic — The Three Forces Model
  * Type definitions for the grading system
  *
  * Pheydrus IP: Angular Houses = {1, 5, 7, 10, 11}

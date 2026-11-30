@@ -31,7 +31,17 @@ export const DEMO_INTAKE: ClientIntakeData = {
   additionalNotes: '',
 };
 
-// ── Mock natal chart (Pillar 1 input) ────────────────────────────────────────
+/**
+ * The demo intake for a demo link. "?goal=love" gives the sample client a
+ * love goal, to preview the report's highlighted love advice.
+ */
+export function getDemoIntake(search: string): ClientIntakeData {
+  return new URLSearchParams(search).get('goal') === 'love'
+    ? { ...DEMO_INTAKE, desiredOutcome: 'Find a committed, loving relationship and grow my coaching business to $10k/month in the next 90 days' }
+    : DEMO_INTAKE;
+}
+
+// ── Mock natal chart (Force 1 input) ────────────────────────────────────────
 
 const DEMO_NATAL_CHART: NatalChartResult = {
   risingSign: 'Aquarius',
@@ -50,7 +60,7 @@ const DEMO_NATAL_CHART: NatalChartResult = {
   ],
 };
 
-// ── Mock destination planet houses (Pillar 3 input) ──────────────────────────
+// ── Mock destination planet houses (Force 3 input) ──────────────────────────
 
 const DEMO_DESTINATION_PLANET_HOUSES: PlanetHouseResult[] = [
   { planet: 'Sun',     house: 4  },

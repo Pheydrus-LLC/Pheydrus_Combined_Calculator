@@ -3,7 +3,7 @@
  * Computes planet-to-house mappings at an arbitrary location using birth date/time.
  * Reuses existing Swiss Ephemeris functions — no new dependencies.
  *
- * Used by Pillar 3A (Environment: Relocation Angular Impact) where we need
+ * Used by Force 3A (Environment: Relocation Angular Impact) where we need
  * planet houses at the user's current city, not their birth city.
  */
 

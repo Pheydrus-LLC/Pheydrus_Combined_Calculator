@@ -90,7 +90,7 @@ export function getLongestMaleficTransit(
 
 const F_INTERP: Record<string, Partial<Record<number, { career: string; love: string }>>> = {};
 
-// ── C grade interpretation copy (Pillar 2 pressure-house transits) ────────────
+// ── C grade interpretation copy (Force 2 pressure-house transits) ────────────
 
 const TRANSIT_C_INTERP: Record<string, Partial<Record<number, (year: number) => string>>> = {
  Pluto: {
@@ -127,7 +127,7 @@ const TRANSIT_C_INTERP: Record<string, Partial<Record<number, (year: number) => 
  },
  Neptune: {
  2: (_y) =>
- `A Pheydrus client realized she had been charging the same rate for three years and genuinely couldn't explain why - not market conditions, not strategy. an inability to translate what her work was worth into a number she could say out loud. Lifting the fog requires deliberate clarity, not more time.`,
+ `A Pheydrus client realized she had been charging the same rate for three years and genuinely couldn't explain why - not market conditions, not strategy. An inability to translate what her work was worth into a number she could say out loud. Lifting the fog requires deliberate clarity, not more time.`,
  6: (_y) =>
  `A Pheydrus client described an entire year where she could never tell whether she was doing enough - even on her best days, the work felt unfinished. This period blurs the line between inspired work and productive delay. Clarity comes from naming the difference, not from working harder.`,
  8: (_y) =>
@@ -137,7 +137,7 @@ const TRANSIT_C_INTERP: Record<string, Partial<Record<number, (year: number) => 
  },
 };
 
-// ── C grade interpretation copy (Pillar 3 relocation pressure-house) ─────────
+// ── C grade interpretation copy (Force 3 relocation pressure-house) ─────────
 
 const RELOCATION_C_INTERP: Record<string, Partial<Record<number, (goal: GoalCategory) => string>>> = {
  Saturn: {
@@ -162,7 +162,7 @@ const RELOCATION_C_INTERP: Record<string, Partial<Record<number, (goal: GoalCate
  },
  Neptune: {
  2: (_goal) =>
- `One client raised her rates 40% within 30 days of her Pillar 3 session and signed her highest-paying client that same week. Neptune in the financial house at your address creates a fog around self-worth and money - it's the most immediately fixable layer in this entire report.`,
+ `One client raised her rates 40% within 30 days of her Force 3 session and signed her highest-paying client that same week. Neptune in the financial house at your address creates a fog around self-worth and money - it's the most immediately fixable layer in this entire report.`,
  6: (_goal) =>
  `A Pheydrus client described her work at this address as simultaneously more inspired and more undisciplined than anywhere she'd ever lived - she had her best ideas and missed more deadlines. This address requires building separate containers for vision and execution, because they stop regulating each other naturally here.`,
  8: (_goal) =>
@@ -295,14 +295,14 @@ export function getItemInterpretation(
  const endYear = pillar === 2 ? getTransitEndYear(planet, transits) : null;
  const durStr = endYear ? formatDuration(endYear) : '';
 
- // C grade from Pillar 2 pressure houses
+ // C grade from Force 2 pressure houses
  if (pillar === 2 && grade === 'C') {
  const fn = TRANSIT_C_INTERP[planet]?.[house];
  const text = fn && endYear ? fn(endYear) : fallbackC(planet, house, goal, durStr);
  return applyGoalText(text, goalText);
  }
 
- // C grade from Pillar 3 relocation pressure houses
+ // C grade from Force 3 relocation pressure houses
  if (pillar === 3 && grade === 'C') {
  const fn = RELOCATION_C_INTERP[planet]?.[house];
  const text = fn ? fn(goal) : fallbackC(planet, house, goal, '');
