@@ -46,7 +46,16 @@ interface Results {
   diagnostic?: {
     finalGrade?: string;
     score?: number;
+    pillars?: Array<{ items?: GradeItem[] }>;
   };
+}
+
+interface GradeItem {
+  source: string;
+  section: string;
+  planet?: string;
+  house?: number;
+  grade: string;
 }
 
 interface Intake {
@@ -307,6 +316,47 @@ function extractPostalCode(address: string | undefined): string {
   return parts[parts.length - 1] ?? '';
 }
 
+// Force cells per pillar in the sheet; extra headlines are joined into the last cell
+const FORCE_SLOTS = 3;
+
+const GRADE_ORDER: Record<string, number> = { F: 0, C: 1, A: 2 };
+
+function ordinal(n: number): string {
+  const mod100 = n % 100;
+  if (mod100 >= 11 && mod100 <= 13) return `${n}th`;
+  return `${n}${({ 1: 'st', 2: 'nd', 3: 'rd' } as Record<number, string>)[n % 10] ?? 'th'}`;
+}
+
+/**
+ * A pillar's report headlines as "Saturn in 1st", always FORCE_SLOTS cells.
+ * Same picks and order as the report (src/services/diagnostic/reportItems.ts):
+ * F, C and A findings, each planet once, F before C before A.
+ */
+function forceCells(items: GradeItem[] | undefined): string[] {
+  const seen = new Set<string>();
+  const headlines = (items ?? [])
+    .filter((i) => {
+      if (!(i.grade in GRADE_ORDER) || !i.planet || !i.house) return false;
+      if (seen.has(i.planet)) return false;
+      seen.add(i.planet);
+      return true;
+    })
+    .sort((a, b) => GRADE_ORDER[a.grade] - GRADE_ORDER[b.grade])
+    .map((i) => `${i.planet} in ${ordinal(i.house!)}`);
+  const cells = headlines.slice(0, FORCE_SLOTS - 1);
+  cells.push(headlines.slice(FORCE_SLOTS - 1).join('; '));
+  while (cells.length < FORCE_SLOTS) cells.push('');
+  return cells;
+}
+
+/** The number in a Life Cycle ("Life Cycle Year 2") or Address ("L3: 9") finding. */
+function sectionNumber(results: Results, section: string): string {
+  const item = (results.diagnostic?.pillars ?? [])
+    .flatMap((p) => p.items ?? [])
+    .find((i) => i.section === section);
+  return item?.source.match(/(\d+)$/)?.[1] ?? '';
+}
+
 async function appendToGoogleSheet(
   name: string,
   email: string,
@@ -354,6 +404,9 @@ async function appendToGoogleSheet(
     resultsUrl || '',
     results.calculators?.natalChart?.risingSign ?? results.calculators?.transits?.risingSign ?? '',
     intake.yearlyIncome || '',
+    ...[0, 1, 2].flatMap((n) => forceCells(results.diagnostic?.pillars?.[n]?.items)),
+    sectionNumber(results, 'Life Cycle'),
+    sectionNumber(results, 'Address'),
   ];
 
   const auth = new google.auth.GoogleAuth({

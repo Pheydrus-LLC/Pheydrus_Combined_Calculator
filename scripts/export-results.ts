@@ -15,6 +15,8 @@ import 'dotenv/config';
 import { list } from '@vercel/blob';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
+import { getReportItems } from '../src/services/diagnostic/reportItems';
+import type { GradeItem, PillarSummary } from '../src/models/diagnostic';
 
 // ── Arg parsing ───────────────────────────────────────────────────────────────
 
@@ -52,7 +54,7 @@ function csvRow(cells: unknown[]): string {
 // ── Types ─────────────────────────────────────────────────────────────────────
 
 type PillarLike = {
-  items?: Array<{ grade: string }>;
+  items?: GradeItem[];
   fCount?: number;
   cCount?: number;
   aCount?: number;
@@ -140,8 +142,46 @@ const COLUMNS: Array<keyof Row | string> = [
   'pillar3_cs',
   'pillar3_as',
   'risingSign',
+  'lifeCycle',
+  'addressEnergy',
   'reportUrl',
 ];
+
+// ── Report headlines ──────────────────────────────────────────────────────────
+
+function ordinal(n: number): string {
+  const mod100 = n % 100;
+  if (mod100 >= 11 && mod100 <= 13) return `${n}th`;
+  return `${n}${{ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] ?? 'th'}`;
+}
+
+const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+/** Force column suffix: A..Z, then AA, AB, … */
+function forceLetter(i: number): string {
+  return i < 26 ? LETTERS[i] : LETTERS[Math.floor(i / 26) - 1] + LETTERS[i % 26];
+}
+
+/**
+ * The pillar's report headlines as "Saturn in 1st", in report order.
+ * Life Cycle and Address get their own columns, so they're left out here.
+ */
+function forceHeadlines(p: PillarLike | undefined): string[] {
+  if (!p?.items) return [];
+  return getReportItems(p as PillarSummary)
+    .filter((i) => i.planet && i.house)
+    .map((i) => `${i.planet} in ${ordinal(i.house!)}`);
+}
+
+function lifeCycleNumber(pillars: PillarLike[]): string {
+  const item = pillars.flatMap((p) => p.items ?? []).find((i) => i.section === 'Life Cycle');
+  return item?.source.match(/(\d+)$/)?.[1] ?? '';
+}
+
+function addressEnergyNumber(pillars: PillarLike[]): string {
+  const item = pillars.flatMap((p) => p.items ?? []).find((i) => i.section === 'Address');
+  return item?.source.match(/(\d+)$/)?.[1] ?? '';
+}
 
 function pillarLetterGrade(p: {
   items?: Array<{ grade: string }>;
@@ -203,6 +243,13 @@ function flattenRow(id: string, data: StoredPayload): Row {
     pillar3_cs: p3?.cCount ?? 0,
     pillar3_as: p3?.aCount ?? 0,
     risingSign: transits.risingSign ?? '',
+    lifeCycle: lifeCycleNumber(pillars),
+    addressEnergy: addressEnergyNumber(pillars),
+    ...Object.fromEntries(
+      [p1, p2, p3].flatMap((p, n) =>
+        forceHeadlines(p).map((h, i) => [`Force ${n + 1}-${forceLetter(i)}`, h])
+      )
+    ),
     reportUrl: `https://pheydrus-combined-calculator-sigma.vercel.app/client/results?id=${id}`,
   };
 }
@@ -233,13 +280,24 @@ async function main() {
     }
   }
 
+  // Force columns are as wide as the client with the most headlines in that pillar
+  const forceColumns = [1, 2, 3].flatMap((n) => {
+    const max = Math.max(
+      0,
+      ...rows.map((r) => Object.keys(r).filter((k) => k.startsWith(`Force ${n}-`)).length)
+    );
+    return Array.from({ length: max }, (_, i) => `Force ${n}-${forceLetter(i)}`);
+  });
+  const forcesAt = COLUMNS.indexOf('lifeCycle');
+  const columns = [...COLUMNS.slice(0, forcesAt), ...forceColumns, ...COLUMNS.slice(forcesAt)];
+
   // Prepend UTF-8 BOM so Excel opens non-ASCII characters correctly
   const bom = '\uFEFF';
   const csv =
     bom +
-    csvRow(COLUMNS) +
+    csvRow(columns) +
     '\n' +
-    rows.map((r) => csvRow(COLUMNS.map((c) => r[c as keyof Row]))).join('\n') +
+    rows.map((r) => csvRow(columns.map((c) => r[c]))).join('\n') +
     '\n';
 
   await mkdir(dirname(outPath), { recursive: true });

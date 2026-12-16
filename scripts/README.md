@@ -62,7 +62,7 @@ npx tsx scripts/export-results.ts --limit 10              # 10 most recent only
 
 ### Output format
 
-One row per submission. 37 columns grouped as follows:
+One row per submission. 39 fixed columns plus the Force columns, grouped as follows:
 
 | Group       | Columns                                                                                                              |
 | ----------- | -------------------------------------------------------------------------------------------------------------------- |
@@ -74,6 +74,10 @@ One row per submission. 37 columns grouped as follows:
 | Scoring     | `finalGrade`, `score`, `totalFs`, `totalCs`, `totalAs`                                                               |
 | Pillars     | `pillar{1,2,3}_grade`, `pillar{1,2,3}_{fs,cs,as}`                                                                    |
 | Astro       | `risingSign`                                                                                                         |
+| Forces      | `Force 1-A`, `Force 1-B`, … `Force 3-…`: the report headlines per pillar, e.g. `Saturn in 1st`                       |
+| Numbers     | `lifeCycle` (personal year, e.g. `2`), `addressEnergy` (graded address number, e.g. `9`)                              |
+
+Force columns follow the report: same findings, same order (F, then C, then A), one per planet per pillar. Each pillar gets as many columns as the client with the most headlines in it; clients with fewer leave the rest blank.
 
 The file starts with a UTF-8 BOM so Excel renders emoji and accented characters correctly. Multi-line fields (e.g., `additionalNotes`) are quoted per RFC 4180 — most spreadsheet apps open them as a single row without extra configuration.
 
